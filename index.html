@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StopWatch</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="src/style.css">
+    <link rel="stylesheet" href="src/output.css"> 
+</head>
+<body class="h-screen w-screen m-0 bg-white">
+    
+    <div class="container h-screen min-w-screen m-0 flex justify-center items-center gap-x-12">
+        <div class="font-bold text-6xl">
+          <i class="fa-solid fa-stopwatch pb-1.5 drop-shadow-[0_0_15px_rgba(0,0,0,0.3)] multi-animation  opacity-0 "></i>
+          <p class="drop-shadow-[0_0_15px_rgba(0,0,0,0.3)] animate-[slideInLeft_1.2s_ease-out_forwards] ">StopWatch</p>
+        </div>
+        <div class="stopWatch bg-gray-800 h-[40vh] w-[60vh] grid text-center items-center rounded-2xl shadow-[-8px_-8px_15px_rgba(0,0,0,0.3),8px_8px_15px_rgba(0,0,0,0.2)] animate-[slideInRight_1.2s_ease-out_forwards]">
+            <div class="timer">
+                <h2 id="showTime" class="text-5xl font-mono font-semibold text-white cursor-default select-none">00:00:00</h2>
+            </div>
+            <div class="buttons flex gap-5 justify-center [&>button]:h-14 [&>button]:w-14 [&>button]:rounded-full [&>button]:hover:bg-gray-50/5 [&>button]:cursor-pointer">
+                <button onclick="pauseTimer()"><i class="fa-solid fa-square text-2xl text-red-500"></i></button>
+                <button onclick="startTimer()"><i class="fa-solid fa-circle-play text-5xl text-blue-700"></i></button>
+                <button onclick="resetTimer()"><i class="fa-solid fa-rotate-left text-2xl text-white"></i></button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
