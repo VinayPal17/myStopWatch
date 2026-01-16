@@ -1,6 +1,17 @@
 const showTime = document.getElementById('showTime');
+const stopWatchIcon = document.getElementById('stopWatchIcon');
 let [seconds,minutes,hours] = [0,0,0];
 let timer = null;
+
+function StartBounceWatch(){
+    stopWatchIcon.classList.remove('opacity-0');
+    stopWatchIcon.classList.add('tickBounce-animation');
+}
+
+function StopBounceWatch(){
+    stopWatchIcon.classList.remove('animate-[dropIn_0.6s_ease-out_1s_forwards]');
+    stopWatchIcon.classList.remove('tickBounce-animation');
+}
 
 function updateTimer(){
     seconds++;
@@ -13,11 +24,11 @@ function updateTimer(){
         }
     }
 
-    let h = hours < 10 ? "0" + hours : hours;
-    let m = minutes < 10 ? "0" + minutes : minutes;
-    let s = seconds < 10 ? "0" + seconds : seconds;
+    showTime.innerText =
+        `${String(hours).padStart(2, '0')}:` +
+        `${String(minutes).padStart(2, '0')}:` +
+        `${String(seconds).padStart(2, '0')}`;
 
-    showTime.innerText = `${h}:${m}:${s}`;
 }
 
 function startTimer(){
@@ -26,14 +37,17 @@ function startTimer(){
         clearInterval(timer);
     }
     timer = setInterval(updateTimer,1000);
+    StartBounceWatch();
 }
 
 function pauseTimer(){
-    clearInterval(timer);
+    clearInterval(timer );
+    StopBounceWatch();
 }
 
 function resetTimer(){
     clearInterval(timer);
     [seconds,minutes,hours] = [0,0,0];
     showTime.innerText = "00:00:00";
+    StopBounceWatch();
 }
